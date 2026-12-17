@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Student Support – Teacher Form | نموذج المعلمات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F4F0;--paper-2:#E9ECE6;--ink:#1F2A24;--soft:#5B665F;--line:#D6DBD1;--teal:#2F6F5E;--deep:#1F4E42;--amber:#C98A3B;--weak:#B3462C;--good:#C98A3B;--vg:#4C6E9C;--ex:#3D8361}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter','Tajawal',sans-serif;min-height:100vh}
+header{background:var(--deep);color:#F2F4F0;padding:16px 18px}
+header h1{margin:0;font-size:18px}header p{margin:3px 0 0;font-size:12.5px;color:#BFD3C9}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+label.l{display:block;font-size:12.5px;font-weight:600;color:var(--soft);margin:0 0 5px}
+input[type=text],input[type=date],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:15px;background:#fff}
+.subj{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.subj button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:18px 8px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
+.subj button small{display:block;font-family:'Tajawal';font-weight:500;color:var(--soft);margin-top:3px;font-size:13px}
+.subj button:active{background:var(--paper-2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--paper-2);border-radius:99px;padding:8px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ch{font-size:12px;font-weight:700;color:var(--soft);background:var(--paper-2);padding:6px 10px;border-radius:8px;margin:14px 0 8px}
+.stu{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.stu-h{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer}
+.stu-h .nm{flex:1;font-family:'Tajawal';font-weight:700;font-size:16px;direction:rtl;text-align:left}
+.stu-h .nm small{display:block;font-family:'Inter';font-weight:500;color:var(--soft);font-size:11.5px;direction:ltr}
+.bdg{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff}
+.bdg.weak{background:var(--weak)}.bdg.good{background:var(--good)}.bdg.verygood{background:var(--vg)}.bdg.excellent{background:var(--ex)}.bdg.none{background:#8A938D}.bdg.sent{background:var(--teal)}
+.form{border-top:1px solid var(--line);padding:12px;background:#FAFBF9;display:none}
+.stu.open .form{display:block}
+.asp{margin-bottom:10px}.asp b{display:block;font-size:13px;margin-bottom:5px}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.lv button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 2px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.lv button.on.weak{background:var(--weak);color:#fff;border-color:var(--weak)}.lv button.on.good{background:var(--good);color:#fff;border-color:var(--good)}
+.lv button.on.verygood{background:var(--vg);color:#fff;border-color:var(--vg)}.lv button.on.excellent{background:var(--ex);color:#fff;border-color:var(--ex)}
+.btn{border:none;border-radius:10px;background:var(--teal);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:13px;width:100%;cursor:pointer;margin-top:8px}
+.btn.g{background:var(--paper-2);color:var(--ink);border:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#badge{position:fixed;top:5px;right:8px;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;z-index:50}
+#badge.on{background:#DDEFE6;color:var(--deep)}#badge.off{background:#F9E3DF;color:var(--weak)}
+.toast{position:fixed;bottom:18px;left:16px;right:16px;margin:auto;max-width:360px;background:var(--deep);color:#fff;border-radius:12px;padding:11px;text-align:center;font-weight:700;z-index:99}
+.empty{text-align:center;color:var(--soft);padding:26px 8px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="badge" class="off">…</div>
+<header><h1>Student Support — Teacher Form <span style="font-family:Tajawal;font-weight:500;opacity:.85">| نموذج متابعة الطالبات للمعلمات</span></h1><p>Saudia Schools – American Diploma · المدارس السعودية - الدبلوما الأمريكي<br>Student Counselor / الموجهة الطلابية: Wejdan Alwheed / وجدان الوهيد</p></header>
+<div class="wrap" id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-firestore-compat.min.js"></script>
+<script>
+const FB={apiKey:"AIzaSyBMvigdfhcb0f9ng25MFT30-TgBUvMa5wc",authDomain:"claseera.firebaseapp.com",projectId:"claseera",storageBucket:"claseera.firebasestorage.app",messagingSenderId:"922572919373",appId:"1:922572919373:web:fec359e7537d32774a0204"};
+const SUBJECTS=[{id:'sub_ar',en:'Arabic Language',ar:'لغة عربية'},{id:'sub_sci',en:'Science',ar:'علوم'},{id:'sub_math',en:'Math',ar:'رياضيات'},{id:'sub_isl',en:'Islamic Studies',ar:'إسلامية'},{id:'sub_en',en:'English Language',ar:'لغة إنجليزية'}];
+const ASPECTS=[{ar:'واجبات',en:'Homework'},{ar:'اختبارات',en:'Tests'},{ar:'مشاركة',en:'Participation'},{ar:'سلوك',en:'Behavior'}];
+const LEVELS=[{k:'weak',en:'Weak',ar:'ضعيف'},{k:'good',en:'Good',ar:'جيد'},{k:'verygood',en:'Very Good',ar:'جيد جدًا'},{k:'excellent',en:'Excellent',ar:'ممتاز'}];
+const LVAL={weak:1,good:2,verygood:3,excellent:4};
+const CLASS_ORDER=['الصف الأول الابتدائي','الصف الثاني الابتدائي','الصف الثالث الابتدائي','الصف الرابع الابتدائي','الصف الخامس الابتدائي','الصف السادس الابتدائي','الصف الأول المتوسط','الصف الثاني المتوسط','الصف الثالث المتوسط','الصف الأول الثانوي','الصف الثاني الثانوي','الصف الثالث الثانوي'];
+const CLASS_EN=['Grade 1','Grade 2','Grade 3','Grade 4','Grade 5','Grade 6','Grade 7','Grade 8','Grade 9','Grade 10','Grade 11','Grade 12'];
+function clsEn(c){const i=CLASS_ORDER.indexOf(c);return i<0?(c||'Unassigned'):CLASS_EN[i]}
+const $=id=>document.getElementById(id);
+function esc(s){const d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+const T=()=>localStorage.getItem('tch-name')||'';
+let snapInfo='waiting',students=[],subject=null,filter='all',q='',open=null,col=null,draft={};
+let sent={};try{sent=JSON.parse(localStorage.getItem('tch-sent-'+today())||'{}')}catch(e){}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function diag(){return 'status: '+snapInfo}
+function setBadge(on,m){const b=$('badge');b.className=on?'on':'off';b.textContent=m||(on?'Connected ✓':'Offline')}
+function avg(s,sid){const es=(s.entries||[]).filter(e=>e.subjectId===sid&&e.level);return es.length?es.reduce((a,e)=>a+LVAL[e.level],0)/es.length:null}
+function lvlOf(a){if(a===null)return 'none';return a<1.5?'weak':a<2.5?'good':a<3.5?'verygood':'excellent'}
+function cidx(c){const i=CLASS_ORDER.indexOf(c);return i<0?99:i}
+function clsOf(s){return s.cls||''}
+function render(){
+  if(!subject){
+    $('app').innerHTML=`<div class="card"><label class="l">Your name / اسمك</label><input type="text" id="tn" value="${esc(T())}" placeholder="e.g. Ms. Sarah / مثال: Ms. Sarah" oninput="localStorage.setItem('tch-name',this.value)">
+    <div style="margin-top:14px;font-weight:700">Choose your subject <span style="font-family:Tajawal;font-weight:500;color:var(--soft)">/ اختاري المادة</span></div>
+    <div class="subj">${SUBJECTS.map(s=>`<button onclick="pick('${s.id}')">${s.en}<small>${s.ar}</small></button>`).join('')}</div></div>
+    <div class="empty">${students.length?students.length+' students on the support list / طالبة في قائمة المتابعة':'Loading students… / جاري تحميل الطالبات… <br><small>'+diag()+'</small>'}</div>`;return;
+  }
+  const sub=SUBJECTS.find(s=>s.id===subject);
+  let list=students.slice();
+  if(filter==='weak')list=list.filter(s=>lvlOf(avg(s,subject))==='weak');
+  if(q)list=list.filter(s=>(s.name||'').includes(q));
+  list.sort((a,b)=>cidx(clsOf(a))-cidx(clsOf(b))||(a.name||'').localeCompare(b.name||'','ar'));
+  let last=null;
+  $('app').innerHTML=`<div class="top"><div><b style="font-size:17px">${sub.en}</b> <span style="font-family:Tajawal;color:var(--soft)">${sub.ar}</span></div><button class="chip" onclick="subject=null;open=null;render()">Change subject / تغيير المادة</button></div>
+  <div class="chips"><button class="chip ${filter==='all'?'on':''}" onclick="filter='all';render()">All students / الكل</button><button class="chip ${filter==='weak'?'on':''}" onclick="filter='weak';render()">Weak in this subject / ضعيفات بهذي المادة</button></div>
+  <input type="text" id="sq" placeholder="Search name… / ابحثي بالاسم" value="${esc(q)}" oninput="q=this.value;render();const e=$('sq');e.focus();e.setSelectionRange(99,99)">
+  ${list.length?list.map(s=>{
+    const c=clsOf(s);let h='';if(c!==last){last=c;h=`<div class="ch">${clsEn(c)} <span style="font-family:Tajawal;font-weight:500">${esc(c)}</span></div>`}
+    const l=lvlOf(avg(s,subject)),done=sent[s.id+'|'+subject];
+    return h+`<div class="stu ${open===s.id?'open':''}"><div class="stu-h" onclick="toggle('${s.id}')"><div class="nm">${esc(s.name)}<small>${clsEn(c)}</small></div>${done?'<span class="bdg sent">Sent / أُرسل ✓</span>':''}<span class="bdg ${l}">${l==='none'?'Not rated / بلا تقييم':LEVELS.find(x=>x.k===l).en+' / '+LEVELS.find(x=>x.k===l).ar}</span></div>
+      <div class="form">${open===s.id?formHtml(s):''}</div></div>`}).join(''):`<div class="empty">${filter==='weak'?'No students are marked weak in this subject yet. Use “All students”. / لا توجد طالبات ضعيفات بهذي المادة بعد، اختاري «الكل».':'No students found. / لا توجد طالبات.<br><small>'+diag()+'</small>'}</div>`}`;
+}
+function formHtml(s){
+  const d=draft[s.id]=draft[s.id]||{r:{},note:'',date:today()};
+  return ASPECTS.map(a=>`<div class="asp"><b>${a.en} <span style="font-family:Tajawal;font-weight:500;color:var(--soft)">${a.ar}</span></b><div class="lv">${LEVELS.map(l=>`<button class="${d.r[a.ar]===l.k?'on '+l.k:''}" onclick="rate('${s.id}','${a.ar}','${l.k}')">${l.en}<br><span style="font-family:Tajawal;font-weight:500">${l.ar}</span></button>`).join('')}</div></div>`).join('')+
+  `<label class="l">Note / action taken (optional) — ملاحظة / الإجراء المتخذ (اختياري)</label><textarea rows="3" id="nt" oninput="draft['${s.id}'].note=this.value" placeholder="e.g. Missing assignments, parent contacted… / مثال: لم تسلّم الواجب، تم التواصل مع ولي الأمر">${esc(d.note)}</textarea>
+  <label class="l" style="margin-top:8px">Date / التاريخ</label><input type="date" value="${d.date}" onchange="draft['${s.id}'].date=this.value">
+  <button class="btn" onclick="submit('${s.id}')">Submit / إرسال</button>`;
+}
+function pick(id){subject=id;if(!T()){}render();window.scrollTo(0,0)}
+function toggle(id){open=open===id?null:id;render()}
+function rate(sid,asp,k){const d=draft[sid];d.r[asp]=(d.r[asp]===k?undefined:k);render()}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+async function submit(sid){
+  const d=draft[sid],rated=ASPECTS.filter(a=>d.r[a.ar]);
+  if(!rated.length&&!d.note.trim()){alert('Please choose at least one rating or write a note. / اختاري تقييماً واحداً على الأقل أو اكتبي ملاحظة.');return}
+  if(!T().trim()){const n=prompt('Your name / اسمك:');if(!n)return;localStorage.setItem('tch-name',n)}
+  const base={studentId:sid,subjectId:subject,date:d.date||today(),by:T(),created:Date.now()};
+  const docs=rated.length?rated.map((a,i)=>({...base,category:a.ar,level:d.r[a.ar],note:i===0?d.note.trim():''})):[{...base,category:'سلوك',level:null,note:d.note.trim()}];
+  try{
+    await Promise.all(docs.map(x=>col.add(x)));
+    sent[sid+'|'+subject]=1;localStorage.setItem('tch-sent-'+today(),JSON.stringify(sent));
+    delete draft[sid];open=null;toast('Sent ✓ Thank you! / تم الإرسال، شكراً');render();
+  }catch(e){alert('Could not send. Check your internet. / تعذّر الإرسال، تأكدي من الإنترنت.')}
+}
+async function boot(){
+  render();
+  if(!window.firebase){setBadge(false);return}
+  try{firebase.initializeApp(FB);const db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
+    try{await db.enablePersistence({synchronizeTabs:true})}catch(e){}
+    col=db.collection('tracker_teacher_entries');
+    db.collection('tracker_students').onSnapshot(snap=>{
+      students=snap.docs.map(x=>({id:x.id,...x.data()}));snapInfo=(snap.metadata.fromCache?'cache':'server')+', '+snap.size+' docs';setBadge(!snap.metadata.fromCache);
+      if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))render();
+    },err=>{snapInfo='error '+((err&&err.code)||'?');setBadge(false,err&&err.code==='permission-denied'?'Access denied':'Offline');render()});
+  }catch(e){setBadge(false)}
+}
+boot();
+</script>
+</body></html>
